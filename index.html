@@ -2,461 +2,510 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BOROVISION – Nowoczesna rozrywka</title>
-<style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: Arial, sans-serif;
-  background: #080b12;
-  color: white;
-}
-header {
-  padding: 25px 8%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #202b3d;
-}
-.logo { font-size: 25px; font-weight: 900; }
-.logo span { color: #368bff; }
-nav a {
-  color: #cbd5e1;
-  text-decoration: none;
-  margin-left: 25px;
-}
-.hero {
-  min-height: 570px;
-  padding: 100px 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  background: radial-gradient(ellipse at center, #142c50, #080b12 70%);
-}
-.hero h1 { font-size: clamp(42px, 8vw, 75px); }
-.hero h1 span { color: #368bff; }
-.hero p {
-  color: #aab6c9;
-  margin: 25px 0;
-  max-width: 550px;
-  line-height: 1.7;
-}
-.button {
-  display: inline-block;
-  background: #287cff;
-  color: white;
-  padding: 15px 28px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: bold;
-}
-section { padding: 75px 8%; text-align: center; }
-section h2 { font-size: 32px; margin-bottom: 15px; }
-.subtitle { color: #9aa8bb; margin-bottom: 35px; }
-.plans {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 25px;
-  max-width: 750px;
-  margin: auto;
-}
-.plan {
-  background: #111a29;
-  border: 1px solid #263a57;
-  border-radius: 14px;
-  padding: 35px 20px;
-}
-.plan h3 { margin-bottom: 15px; }
-.plan p { color: #9aa8bb; line-height: 1.7; }
-.status {
-  display: inline-block;
-  margin-top: 20px;
-  padding: 9px 16px;
-  border: 1px solid #287cff;
-  border-radius: 20px;
-  color: #69a6ff;
-  font-size: 13px;
-}
-footer {
-  padding: 30px;
-  text-align: center;
-  color: #78869b;
-  border-top: 1px solid #202b3d;
-  font-size: 13px;
-}
-@media(max-width:600px) {
-  nav { display: none; }
-  .hero { min-height: 480px; }
-}
-</style>
-</head>
-<body>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BOROVISION – nowoczesna rozrywka, telewizja, filmy i seriale.">
+  <title>BOROVISION | Twoja rozrywka. Twój świat.</title>
 
-<header>
-  <div class="logo">BORO<span>VISION</span></div>
-  <nav>
-    <a href="#oferta">Oferta</a>
-    <a href="#onas">O nas</a>
-    <a href="#kontakt">Kontakt</a>
-  </nav>
-</header>
-
-<main>
-  <div class="hero">
-    <h1>SEE MORE.<br><span>EXPERIENCE MORE.</span></h1>
-    <p>
-      Witamy w BOROVISION.
-      Nowoczesna rozrywka i nowa perspektywa
-      oglądania. Poznaj nasz projekt.
-    </p>
-    <a href="#oferta" class="button">POZNAJ NAS</a>
-  </div>
-
-
-<section id="oferta">
   <style>
-    #oferta .plans {
-      max-width: 850px;
-      margin: 40px auto 0;
-      display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
-      gap: 25px;
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-    #oferta .plan {
-      position: relative;
-      background: linear-gradient(145deg,#14243b,#0d1421);
-      border: 1px solid #263d5d;
-      border-radius: 18px;
-      padding: 38px 25px;
-      transition: .3s ease;
-      text-align: left;
+    html {
+      scroll-behavior: smooth;
     }
 
-    #oferta .plan:hover {
-      transform: translateY(-8px);
-      border-color: #368bff;
-      box-shadow: 0 15px 40px #1769d333;
-    }
-
-    #oferta .plan.featured {
-      border: 1px solid #368bff;
-      box-shadow: 0 0 25px #287cff22;
-    }
-
-    #oferta .plan h3 {
-      font-size: 19px;
+    body {
+      background: #070a11;
       color: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
     }
 
-    #oferta .price {
-      font-size: 42px;
-      font-weight: 900;
-      margin: 22px 0 5px;
-      color: white;
-    }
-
-    #oferta .duration {
-      color: #9aacc4;
-      font-size: 14px;
-    }
-
-    #oferta .features {
-      margin: 25px 0;
-      color: #c4d0df;
-      line-height: 2;
-      font-size: 14px;
-    }
-
-    #oferta .demo-button {
-      display: block;
-      text-align: center;
-      padding: 13px;
-      border-radius: 9px;
-      background: #287cff;
-      color: white;
-      font-weight: bold;
+    a {
+      color: inherit;
       text-decoration: none;
     }
 
-    #oferta .popular {
-      position: absolute;
-      top: -13px;
-      right: 18px;
-      background: #287cff;
-      padding: 7px 12px;
-      border-radius: 20px;
-      font-size: 11px;
-      font-weight: bold;
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
     }
 
-    #oferta .demo-note {
-      color: #8293aa;
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(5, 9, 17, .94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid #1b2b42;
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .logo span {
+      color: #168cff;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #c1ccdc;
+      font-size: 14px;
+      transition: .2s;
+    }
+
+    nav a:hover {
+      color: #168cff;
+    }
+
+    .hero {
+      min-height: 590px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 75% 40%, #123a67 0%, transparent 42%),
+        linear-gradient(110deg, #080d18 15%, #0c1a2e 65%, #07101e);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 430px;
+      height: 430px;
+      right: 7%;
+      top: 15%;
+      border: 1px solid #238cff55;
+      border-radius: 50%;
+      box-shadow: 0 0 90px #168cff22, inset 0 0 90px #168cff15;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      padding: 90px 0;
+      animation: appear 1s ease;
+    }
+
+    .eyebrow {
+      color: #54adff;
+      font-weight: bold;
+      letter-spacing: 4px;
       font-size: 12px;
-      margin-top: 20px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1.05;
+      margin-bottom: 22px;
+      letter-spacing: -2px;
+    }
+
+    .hero h1 span {
+      color: #168cff;
+    }
+
+    .hero p {
+      max-width: 550px;
+      color: #b6c4d7;
+      font-size: 17px;
+      margin-bottom: 32px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #168cff;
+      color: white;
+      padding: 14px 25px;
+      border-radius: 7px;
+      font-weight: bold;
+      transition: .25s;
+    }
+
+    .btn:hover {
+      background: #0871d6;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px #168cff44;
+    }
+
+    section {
+      padding: 85px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(29px, 5vw, 43px);
+      margin-bottom: 10px;
+    }
+
+    .section-heading p {
+      color: #9eacc0;
+    }
+
+    .blue {
+      color: #168cff;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .feature {
+      padding: 30px;
+      border-radius: 15px;
+      border: 1px solid #203653;
+      background: linear-gradient(145deg, #111e30, #0b111c);
+      transition: .25s;
+    }
+
+    .feature:hover {
+      transform: translateY(-6px);
+      border-color: #168cff;
+      box-shadow: 0 12px 35px #087cff20;
+    }
+
+    .feature-icon {
+      font-size: 40px;
+      margin-bottom: 17px;
+    }
+
+    .feature h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .feature p {
+      color: #aab8ca;
+      margin-bottom: 20px;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 6px 11px;
+      border-radius: 30px;
+      color: #75bdff;
+      background: #123052;
+      border: 1px solid #245889;
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    #abonamenty {
+      background: #0a101b;
+    }
+
+    .prices {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+      max-width: 760px;
+      margin: auto;
+    }
+
+    .price-card {
+      background: #111c2c;
+      border: 1px solid #263d5c;
+      border-radius: 16px;
+      padding: 35px 25px;
+      text-align: center;
+      transition: .25s;
+    }
+
+    .price-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .price-card.best {
+      border: 2px solid #168cff;
+      box-shadow: 0 0 30px #168cff20;
+    }
+
+    .price-card h3 {
+      font-size: 23px;
+      margin: 17px 0;
+    }
+
+    .price {
+      font-size: 48px;
+      font-weight: 900;
+      margin: 15px 0;
+    }
+
+    .price small {
+      font-size: 16px;
+      color: #9eacc0;
+    }
+
+    .price-card p {
+      color: #aab8ca;
+      margin-bottom: 22px;
+    }
+
+    .about {
+      max-width: 760px;
+      margin: auto;
       text-align: center;
     }
+
+    .about p {
+      color: #aab8ca;
+      margin-top: 15px;
+    }
+
+    #kontakt {
+      background: #0a101b;
+      text-align: center;
+    }
+
+    #kontakt p {
+      color: #aab8ca;
+      margin: 12px 0 25px;
+    }
+
+    .legal {
+      max-width: 800px;
+      margin: 30px auto 0;
+      color: #7f8da2;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    footer {
+      border-top: 1px solid #1b2b42;
+      padding: 25px 0;
+      text-align: center;
+      color: #74839a;
+      font-size: 13px;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 750px) {
+      .nav {
+        flex-direction: column;
+        padding: 15px 0;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .hero {
+        min-height: 520px;
+      }
+
+      .hero::after {
+        width: 240px;
+        height: 240px;
+        right: -100px;
+        top: 20%;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .prices {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+    }
   </style>
+</head>
 
-  <h2>WYBIERZ SWÓJ PLAN</h2>
-  <p class="subtitle">
-    Poznaj przygotowane warianty subskrypcji.
-  </p>
+<body>
 
-  <div class="plans">
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">BORO<span>VISION</span></a>
 
-    <div class="plan">
-      <h3>PLAN STANDARD</h3>
-      <div class="price">140 zł</div>
-      <div class="duration">90 dni / 3 miesiące</div>
-
-      <div class="features">
-        ✓ Plan na 90 dni<br>
-        ✓ Jednorazowy okres subskrypcji<br>
-        ✓ Przejrzyste warunki
-      </div>
-
-      <a href="#kontakt" class="demo-button">
-        ZOBACZ PLAN
-      </a>
+      <nav>
+        <a href="#oferta">Oferta</a>
+        <a href="#abonamenty">Abonamenty</a>
+        <a href="#onas">O nas</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
     </div>
+  </header>
 
-    <div class="plan featured">
-      <div class="popular">NAJLEPSZA CENA</div>
+  <main>
 
-      <h3>PLAN PREMIUM</h3>
-      <div class="price">260 zł</div>
-      <div class="duration">180 dni / 6 miesięcy</div>
-
-      <div class="features">
-        ✓ Plan na 180 dni<br>
-        ✓ Jednorazowy okres subskrypcji<br>
-        ✓ Oszczędzasz 20 zł względem dwóch planów 90-dniowych
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">NOWY WYMIAR ROZRYWKI</div>
+          <h1>TWOJA ROZRYWKA.<br><span>TWÓJ ŚWIAT.</span></h1>
+          <p>
+            Poznaj BOROVISION – projekt nowoczesnej platformy
+            rozrywkowej, która łączy telewizję, filmy i seriale.
+          </p>
+          <a href="#oferta" class="btn">POZNAJ OFERTĘ</a>
+        </div>
       </div>
+    </section>
 
-      <a href="#kontakt" class="demo-button">
-        ZOBACZ PLAN
-      </a>
-    </div>
+    <section id="oferta">
+      <div class="container">
 
-  </div>
-
-  <p class="demo-note">
-   
-  </p>
-</section>
-
-    </p>
-
-    <div class="plans">
-      <div class="plan">
-        <h3>PLAN 3 MIESIĄCE</h3>
-        <p>Subskrypcja na 90 dni</p>
-        <div class="status">WKRÓTCE</div>
-      </div>
-
-      <div class="plan">
-        <h3>PLAN 6 MIESIĘCY</h3>
-        <p>Subskrypcja na 180 dni</p>
-        <div class="status">WKRÓTCE</div>
-      </div>
-    </div>
-  </section>
-
-  <section id="onas">
-    <h2>O BOROVISION</h2>
-    <p class="subtitle">
-      Budujemy nowoczesną markę z myślą
-      o wygodzie i jakości użytkowników.
-    </p>
-  </section>
-
-  <section id="kontakt">
-    <h2>Kontakt</h2>
-    <p class="subtitle">
-      Masz pytania? Wkrótce uruchomimy nasz kanał kontaktowy.
-    </p>
-  </section>
-</main>
-
-<footer>
-  © 2026 BOROVISION.
-</footer>
-
-
-<style>
-#bv-oferta {
-  padding: 75px 20px;
-  background: #070b13;
-  color: #fff;
-  font-family: Arial, sans-serif;
-}
-#bv-oferta .bv-container {
-  max-width: 1100px;
-  margin: auto;
-}
-#bv-oferta .bv-heading {
-  text-align: center;
-  margin-bottom: 42px;
-}
-#bv-oferta .bv-heading h2 {
-  font-size: clamp(30px, 5vw, 46px);
-  margin: 0 0 12px;
-}
-#bv-oferta .bv-heading p {
-  color: #aab5c7;
-}
-#bv-oferta .bv-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
-}
-#bv-oferta .bv-card {
-  background: linear-gradient(145deg, #121d30, #0b111d);
-  border: 1px solid #203653;
-  border-radius: 17px;
-  padding: 28px;
-  transition: .25s;
-}
-#bv-oferta .bv-card:hover {
-  transform: translateY(-6px);
-  border-color: #168cff;
-  box-shadow: 0 12px 35px #087cff22;
-}
-#bv-oferta .bv-icon {
-  font-size: 38px;
-  margin-bottom: 18px;
-}
-#bv-oferta .bv-card h3 {
-  font-size: 23px;
-  margin: 0 0 12px;
-}
-#bv-oferta .bv-card p {
-  color: #aab5c7;
-  line-height: 1.6;
-  min-height: 70px;
-}
-#bv-oferta .bv-status {
-  display: inline-block;
-  color: #72bcff;
-  background: #123052;
-  border: 1px solid #20588b;
-  padding: 7px 12px;
-  border-radius: 30px;
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 1px;
-}
-#bv-oferta .bv-prices {
-  margin-top: 65px;
-}
-#bv-oferta .bv-price-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 22px;
-  max-width: 700px;
-  margin: 30px auto 0;
-}
-#bv-oferta .bv-price {
-  background: #101a2a;
-  border: 1px solid #263d5c;
-  border-radius: 17px;
-  padding: 30px;
-  text-align: center;
-}
-#bv-oferta .bv-price.featured {
-  border: 2px solid #168cff;
-}
-#bv-oferta .bv-price h3 {
-  font-size: 23px;
-}
-#bv-oferta .bv-amount {
-  font-size: 42px;
-  font-weight: bold;
-  margin: 20px 0;
-}
-#bv-oferta .bv-amount span {
-  font-size: 16px;
-  color: #aab5c7;
-}
-#bv-oferta .bv-note {
-  text-align: center;
-  color: #8998ad;
-  font-size: 13px;
-  line-height: 1.6;
-  max-width: 750px;
-  margin: 35px auto 0;
-}
-</style>
-
-<section id="bv-oferta">
-  <div class="bv-container">
-
-    <div class="bv-heading">
-      <h2>ODKRYJ ŚWIAT BOROVISION</h2>
-      <p>Telewizja, filmy i seriale w jednym miejscu.</p>
-    </div>
-
-    <div class="bv-grid">
-
-      <div class="bv-card">
-        <div class="bv-icon">📺</div>
-        <h3>Polska TV na żywo</h3>
-        <p>Oferta polskich kanałów telewizyjnych i różnorodnych kategorii programów.</p>
-        <span class="bv-status">W PRZYGOTOWANIU</span>
-      </div>
-
-      <div class="bv-card">
-        <div class="bv-icon">🎬</div>
-        <h3>Filmy</h3>
-        <p>Katalog filmów na różne okazje – od kina akcji po komedie i dramaty.</p>
-        <span class="bv-status">W PRZYGOTOWANIU</span>
-      </div>
-
-      <div class="bv-card">
-        <div class="bv-icon">🍿</div>
-        <h3>Seriale</h3>
-        <p>Serialowe historie i sezony, które można oglądać we własnym tempie.</p>
-        <span class="bv-status">W PRZYGOTOWANIU</span>
-      </div>
-
-    </div>
-
-    <div class="bv-prices">
-      <div class="bv-heading">
-        <h2>WYBIERZ ABONAMENT</h2>
-        <p>Przejrzyste plany na 90 lub 180 dni.</p>
-      </div>
-
-      <div class="bv-price-grid">
-
-        <div class="bv-price">
-          <h3>Abonament 90 dni</h3>
-          <div class="bv-amount">140 zł</div>
-          <p>Plan na 3 miesiące</p>
-          <span class="bv-status">PLAN DEMONSTRACYJNY</span>
+        <div class="section-heading">
+          <div class="eyebrow">ODKRYJ BOROVISION</div>
+          <h2>WSZYSTKO W <span class="blue">JEDNYM MIEJSCU</span></h2>
+          <p>Trzy obszary rozrywki, jeden projekt.</p>
         </div>
 
-        <div class="bv-price featured">
-          <span class="bv-status">NAJLEPSZA CENA</span>
-          <h3>Abonament 180 dni</h3>
-          <div class="bv-amount">260 zł</div>
-          <p>Plan na 6 miesięcy</p>
-          <span class="bv-status">PLAN DEMONSTRACYJNY</span>
+        <div class="features">
+
+          <div class="feature">
+            <div class="feature-icon">📺</div>
+            <h3>Polska TV na żywo</h3>
+            <p>
+              Planowana oferta polskich kanałów telewizyjnych
+              i różnorodnych kategorii programów.
+            </p>
+            <span class="status">W PRZYGOTOWANIU</span>
+          </div>
+
+          <div class="feature">
+            <div class="feature-icon">🎬</div>
+            <h3>Filmy</h3>
+            <p>
+              Planowany katalog filmów – od kina akcji
+              po komedie, dramaty i kino familijne.
+            </p>
+            <span class="status">W PRZYGOTOWANIU</span>
+          </div>
+
+          <div class="feature">
+            <div class="feature-icon">🍿</div>
+            <h3>Seriale</h3>
+            <p>
+              Historie, sezony i odcinki, które będzie można
+              oglądać we własnym tempie.
+            </p>
+            <span class="status">W PRZYGOTOWANIU</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="abonamenty">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">PLANY BOROVISION</div>
+          <h2>WYBIERZ SWÓJ <span class="blue">ABONAMENT</span></h2>
+          <p>Dwa planowane okresy dostępu.</p>
         </div>
 
+        <div class="prices">
+
+          <div class="price-card">
+            <span class="status">PLAN DEMONSTRACYJNY</span>
+            <h3>Abonament 90 dni</h3>
+            <div class="price">140 zł</div>
+            <p>Plan na 3 miesiące</p>
+            <span class="status">W PRZYGOTOWANIU</span>
+          </div>
+
+          <div class="price-card best">
+            <span class="status">NAJLEPSZA CENA</span>
+            <h3>Abonament 180 dni</h3>
+            <div class="price">260 zł</div>
+            <p>Plan na 6 miesięcy</p>
+            <span class="status">W PRZYGOTOWANIU</span>
+          </div>
+
+        </div>
+
+        <p class="legal">
+          Podane ceny i plany mają charakter demonstracyjny.
+          Nie stanowią obecnie oferty sprzedaży ani możliwości
+          zakupu dostępu do treści.
+        </p>
+
       </div>
+    </section>
+
+    <section id="onas">
+      <div class="container">
+        <div class="about">
+          <div class="eyebrow">POZNAJ NAS</div>
+          <h2>O <span class="blue">BOROVISION</span></h2>
+          <p>
+            BOROVISION to projekt nowoczesnej marki rozrywkowej.
+            Naszym celem jest stworzenie przejrzystej i wygodnej
+            platformy, w której użytkownicy będą mogli poznawać
+            ofertę telewizji, filmów i seriali.
+          </p>
+          <p>
+            Szczegóły oferty zostaną udostępnione po przygotowaniu
+            usługi i uzyskaniu odpowiednich praw do dystrybucji treści.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt">
+      <div class="container">
+        <div class="eyebrow">MASZ PYTANIA?</div>
+        <h2>SKONTAKTUJ SIĘ Z <span class="blue">NAMI</span></h2>
+        <p>Informacje o projekcie i jego rozwoju.</p>
+        <span class="status">STRONA W PRZYGOTOWANIU</span>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 BOROVISION. Wszelkie prawa zastrzeżone.
     </div>
+  </footer>
 
-    <p class="bv-note">
-      BOROVISION przygotowuje ofertę usług. Dostępność kanałów, filmów i seriali
-      będzie zależeć od uzyskania odpowiednich praw do ich dystrybucji.
-      Przedstawione plany i ceny mają charakter demonstracyjny
-    </p>
-
-  </div>
-</section>
+</body>
+</html>
 
