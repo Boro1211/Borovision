@@ -245,8 +245,7 @@ footer {
   </div>
 
   <p class="demo-note">
-    Cennik demonstracyjny BOROVISION.
-    Oferta nie jest obecnie dostępna do zakupu.
+   
   </p>
 </section>
 
@@ -284,8 +283,180 @@ footer {
 </main>
 
 <footer>
-  © 2026 BOROVISION. Projekt demonstracyjny.
+  © 2026 BOROVISION.
 </footer>
 
-</body>
-</html>
+
+<style>
+#bv-oferta {
+  padding: 75px 20px;
+  background: #070b13;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+#bv-oferta .bv-container {
+  max-width: 1100px;
+  margin: auto;
+}
+#bv-oferta .bv-heading {
+  text-align: center;
+  margin-bottom: 42px;
+}
+#bv-oferta .bv-heading h2 {
+  font-size: clamp(30px, 5vw, 46px);
+  margin: 0 0 12px;
+}
+#bv-oferta .bv-heading p {
+  color: #aab5c7;
+}
+#bv-oferta .bv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+#bv-oferta .bv-card {
+  background: linear-gradient(145deg, #121d30, #0b111d);
+  border: 1px solid #203653;
+  border-radius: 17px;
+  padding: 28px;
+  transition: .25s;
+}
+#bv-oferta .bv-card:hover {
+  transform: translateY(-6px);
+  border-color: #168cff;
+  box-shadow: 0 12px 35px #087cff22;
+}
+#bv-oferta .bv-icon {
+  font-size: 38px;
+  margin-bottom: 18px;
+}
+#bv-oferta .bv-card h3 {
+  font-size: 23px;
+  margin: 0 0 12px;
+}
+#bv-oferta .bv-card p {
+  color: #aab5c7;
+  line-height: 1.6;
+  min-height: 70px;
+}
+#bv-oferta .bv-status {
+  display: inline-block;
+  color: #72bcff;
+  background: #123052;
+  border: 1px solid #20588b;
+  padding: 7px 12px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+#bv-oferta .bv-prices {
+  margin-top: 65px;
+}
+#bv-oferta .bv-price-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 22px;
+  max-width: 700px;
+  margin: 30px auto 0;
+}
+#bv-oferta .bv-price {
+  background: #101a2a;
+  border: 1px solid #263d5c;
+  border-radius: 17px;
+  padding: 30px;
+  text-align: center;
+}
+#bv-oferta .bv-price.featured {
+  border: 2px solid #168cff;
+}
+#bv-oferta .bv-price h3 {
+  font-size: 23px;
+}
+#bv-oferta .bv-amount {
+  font-size: 42px;
+  font-weight: bold;
+  margin: 20px 0;
+}
+#bv-oferta .bv-amount span {
+  font-size: 16px;
+  color: #aab5c7;
+}
+#bv-oferta .bv-note {
+  text-align: center;
+  color: #8998ad;
+  font-size: 13px;
+  line-height: 1.6;
+  max-width: 750px;
+  margin: 35px auto 0;
+}
+</style>
+
+<section id="bv-oferta">
+  <div class="bv-container">
+
+    <div class="bv-heading">
+      <h2>ODKRYJ ŚWIAT BOROVISION</h2>
+      <p>Telewizja, filmy i seriale w jednym miejscu.</p>
+    </div>
+
+    <div class="bv-grid">
+
+      <div class="bv-card">
+        <div class="bv-icon">📺</div>
+        <h3>Polska TV na żywo</h3>
+        <p>Oferta polskich kanałów telewizyjnych i różnorodnych kategorii programów.</p>
+        <span class="bv-status">W PRZYGOTOWANIU</span>
+      </div>
+
+      <div class="bv-card">
+        <div class="bv-icon">🎬</div>
+        <h3>Filmy</h3>
+        <p>Katalog filmów na różne okazje – od kina akcji po komedie i dramaty.</p>
+        <span class="bv-status">W PRZYGOTOWANIU</span>
+      </div>
+
+      <div class="bv-card">
+        <div class="bv-icon">🍿</div>
+        <h3>Seriale</h3>
+        <p>Serialowe historie i sezony, które można oglądać we własnym tempie.</p>
+        <span class="bv-status">W PRZYGOTOWANIU</span>
+      </div>
+
+    </div>
+
+    <div class="bv-prices">
+      <div class="bv-heading">
+        <h2>WYBIERZ ABONAMENT</h2>
+        <p>Przejrzyste plany na 90 lub 180 dni.</p>
+      </div>
+
+      <div class="bv-price-grid">
+
+        <div class="bv-price">
+          <h3>Abonament 90 dni</h3>
+          <div class="bv-amount">140 zł</div>
+          <p>Plan na 3 miesiące</p>
+          <span class="bv-status">PLAN DEMONSTRACYJNY</span>
+        </div>
+
+        <div class="bv-price featured">
+          <span class="bv-status">NAJLEPSZA CENA</span>
+          <h3>Abonament 180 dni</h3>
+          <div class="bv-amount">260 zł</div>
+          <p>Plan na 6 miesięcy</p>
+          <span class="bv-status">PLAN DEMONSTRACYJNY</span>
+        </div>
+
+      </div>
+    </div>
+
+    <p class="bv-note">
+      BOROVISION przygotowuje ofertę usług. Dostępność kanałów, filmów i seriali
+      będzie zależeć od uzyskania odpowiednich praw do ich dystrybucji.
+      Przedstawione plany i ceny mają charakter demonstracyjny
+    </p>
+
+  </div>
+</section>
+
