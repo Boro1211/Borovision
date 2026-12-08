@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel klienta | BOROVISION</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #070b13;
+      --panel: #101827;
+      --panel2: #131f32;
+      --blue: #258bff;
+      --text: #f4f7fc;
+      --muted: #91a0b6;
+      --line: rgba(255,255,255,.09);
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle at 75% 0%, #102b50 0, transparent 35%), var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      height: 74px;
+      padding: 0 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      background: rgba(7,11,19,.88);
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .logo span { color: var(--blue); }
+
+    .top-links { display: flex; gap: 24px; color: var(--muted); font-size: 14px; }
+    .top-links a:hover { color: white; }
+
+    .layout {
+      max-width: 1200px;
+      margin: 38px auto;
+      padding: 0 22px;
+      display: grid;
+      grid-template-columns: 235px 1fr;
+      gap: 25px;
+    }
+
+    aside, .card {
+      background: rgba(16,24,39,.94);
+      border: 1px solid var(--line);
+      border-radius: 17px;
+    }
+
+    aside { padding: 22px 15px; height: fit-content; }
+
+    .profile {
+      text-align: center;
+      padding: 12px 5px 25px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .avatar {
+      width: 65px;
+      height: 65px;
+      margin: 0 auto 12px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1478ed, #65b6ff);
+      font-size: 25px;
+      font-weight: bold;
+    }
+
+    .profile p { color: var(--muted); font-size: 12px; margin-top: 6px; }
+
+    nav { padding-top: 18px; display: grid; gap: 7px; }
+
+    nav a {
+      display: block;
+      padding: 12px;
+      border-radius: 9px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    nav a:hover, nav a.active {
+      background: rgba(37,139,255,.15);
+      color: white;
+    }
+
+    main { min-width: 0; }
+
+    .welcome { margin-bottom: 25px; }
+    .welcome h1 { font-size: 29px; margin-bottom: 8px; }
+    .welcome p { color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+    .demo-note {
+      margin-top: 15px;
+      padding: 12px 14px;
+      border: 1px solid rgba(37,139,255,.35);
+      background: rgba(37,139,255,.09);
+      color: #b8d9ff;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .card { padding: 21px; }
+    .stat-label { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+    .stat-value { font-size: 23px; font-weight: bold; }
+    .stat-small { color: var(--muted); font-size: 12px; margin-top: 8px; }
+
+    .section-title {
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+
+    .subscription {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      background: linear-gradient(115deg, #102b50, #111c2d 70%);
+      margin-bottom: 22px;
+    }
+
+    .subscription p { color: #b5c5da; font-size: 13px; margin-top: 8px; line-height: 1.5; }
+
+    .status {
+      display: inline-block;
+      padding: 7px 11px;
+      border-radius: 30px;
+      font-size: 11px;
+      font-weight: bold;
+      color: #9acaff;
+      background: rgba(37,139,255,.17);
+      white-space: nowrap;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table { width: 100%; border-collapse: collapse; min-width: 470px; }
+    th, td {
+      text-align: left;
+      padding: 15px 10px;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+    th { color: var(--muted); font-weight: normal; }
+    td { color: #e4ebf5; }
+    tr:last-child td { border-bottom: 0; }
+
+    .help-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .help-card p { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 9px 0 15px; }
+
+    .link {
+      color: #70b5ff;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 15px;
+      color: #718198;
+      font-size: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .layout { grid-template-columns: 1fr; margin-top: 20px; }
+      aside { padding: 14px; }
+      .profile { display: flex; align-items: center; gap: 13px; text-align: left; padding: 5px 3px 14px; }
+      .avatar { width: 45px; height: 45px; margin: 0; font-size: 18px; flex-shrink: 0; }
+      nav { display: flex; flex-wrap: wrap; padding-top: 12px; }
+      nav a { padding: 9px 10px; }
+      .stats { grid-template-columns: 1fr; }
+      .subscription { align-items: flex-start; flex-direction: column; }
+      .help-grid { grid-template-columns: 1fr; }
+      .top-links { gap: 12px; font-size: 12px; }
+      .welcome h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="index.html">BORO<span>VISION</span></a>
+  <div class="top-links">
+    <a href="index.html">Strona główna</a>
+    <a href="przewodnik.html">Przewodnik</a>
+  </div>
+</header>
+
+<div class="layout">
+
+  <aside>
+    <div class="profile">
+      <div class="avatar">B</div>
+      <div>
+        <strong>Klient BOROVISION</strong>
+        <p>Konto demonstracyjne</p>
+      </div>
+    </div>
+
+    <nav>
+      <a class="active" href="#start">▦ &nbsp; Podsumowanie</a>
+      <a href="#abonament">◈ &nbsp; Mój abonament</a>
+      <a href="#zamowienia">▤ &nbsp; Zamówienia</a>
+      <a href="#pomoc">? &nbsp; Pomoc</a>
+      <a href="przewodnik.html">⌘ &nbsp; Przewodnik</a>
+      <a href="index.html">← &nbsp; Powrót na stronę</a>
+    </nav>
+  </aside>
+
+  <main>
+    <section class="welcome" id="start">
+      <h1>Witaj w panelu klienta!</h1>
+      <p>W jednym miejscu znajdziesz podsumowanie konta i przykładową historię zamówień BOROVISION.</p>
+      <div class="demo-note">
+        To jest wersja demonstracyjna. Wyświetlane konto, abonament i zamówienia są przykładowe — nie przedstawiają prawdziwych transakcji.
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="card">
+        <div class="stat-label">Status konta</div>
+        <div class="stat-value">DEMO</div>
+        <div class="stat-small">Konto pokazowe</div>
+      </div>
+      <div class="card">
+        <div class="stat-label">Zamówienia</div>
+        <div class="stat-value">2</div>
+        <div class="stat-small">Przykładowe wpisy</div>
+      </div>
+      <div class="card">
+        <div class="stat-label">Płatności</div>
+        <div class="stat-value">—</div>
+        <div class="stat-small">Brak prawdziwych transakcji</div>
+      </div>
+    </section>
+
+    <section id="abonament">
+      <h2 class="section-title">Mój abonament</h2>
+      <div class="card subscription">
+        <div>
+          <h2>Plan demonstracyjny</h2>
+          <p>Przykładowy widok informacji o planie.<br>
+          Data ważności: nie dotyczy — konto pokazowe.</p>
+        </div>
+        <span class="status">DEMO</span>
+      </div>
+    </section>
+
+    <section id="zamowienia">
+      <h2 class="section-title">Historia zamówień</h2>
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Numer</th>
+              <th>Produkt</th>
+              <th>Data</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>#DEMO-001</td>
+              <td>Plan 90 dni</td>
+              <td>Przykład</td>
+              <td><span class="status">DEMO</span></td>
+            </tr>
+            <tr>
+              <td>#DEMO-002</td>
+              <td>Plan 180 dni</td>
+              <td>Przykład</td>
+              <td><span class="status">DEMO</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="help-grid" id="pomoc">
+      <div class="card help-card">
+        <h3>Potrzebujesz pomocy?</h3>
+        <p>Przejdź do centrum pomocy i sprawdź odpowiedzi na najczęstsze pytania.</p>
+        <a class="link" href="przewodnik.html">Otwórz przewodnik →</a>
+      </div>
+      <div class="card help-card">
+        <h3>Wróć do BOROVISION</h3>
+        <p>Odwiedź stronę główną i poznaj projekt oraz jego funkcje.</p>
+        <a class="link" href="index.html">Strona główna →</a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  © 2026 BOROVISION · Panel demonstracyjny
+</footer>
+
+</body>
+</html>
