@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOROVISION – Nowoczesna rozrywka</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Arial, sans-serif;
+  background: #080b12;
+  color: white;
+}
+header {
+  padding: 25px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #202b3d;
+}
+.logo { font-size: 25px; font-weight: 900; }
+.logo span { color: #368bff; }
+nav a {
+  color: #cbd5e1;
+  text-decoration: none;
+  margin-left: 25px;
+}
+.hero {
+  min-height: 570px;
+  padding: 100px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: radial-gradient(ellipse at center, #142c50, #080b12 70%);
+}
+.hero h1 { font-size: clamp(42px, 8vw, 75px); }
+.hero h1 span { color: #368bff; }
+.hero p {
+  color: #aab6c9;
+  margin: 25px 0;
+  max-width: 550px;
+  line-height: 1.7;
+}
+.button {
+  display: inline-block;
+  background: #287cff;
+  color: white;
+  padding: 15px 28px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+}
+section { padding: 75px 8%; text-align: center; }
+section h2 { font-size: 32px; margin-bottom: 15px; }
+.subtitle { color: #9aa8bb; margin-bottom: 35px; }
+.plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 25px;
+  max-width: 750px;
+  margin: auto;
+}
+.plan {
+  background: #111a29;
+  border: 1px solid #263a57;
+  border-radius: 14px;
+  padding: 35px 20px;
+}
+.plan h3 { margin-bottom: 15px; }
+.plan p { color: #9aa8bb; line-height: 1.7; }
+.status {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 9px 16px;
+  border: 1px solid #287cff;
+  border-radius: 20px;
+  color: #69a6ff;
+  font-size: 13px;
+}
+footer {
+  padding: 30px;
+  text-align: center;
+  color: #78869b;
+  border-top: 1px solid #202b3d;
+  font-size: 13px;
+}
+@media(max-width:600px) {
+  nav { display: none; }
+  .hero { min-height: 480px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">BORO<span>VISION</span></div>
+  <nav>
+    <a href="#oferta">Oferta</a>
+    <a href="#onas">O nas</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>SEE MORE.<br><span>EXPERIENCE MORE.</span></h1>
+    <p>
+      Witamy w BOROVISION.
+      Nowoczesna rozrywka i nowa perspektywa
+      oglądania. Poznaj nasz projekt.
+    </p>
+    <a href="#oferta" class="button">POZNAJ NAS</a>
+  </div>
+
+  <section id="oferta">
+    <h2>Nasza oferta</h2>
+    <p class="subtitle">
+      Przygotowujemy plany subskrypcyjne.
+    </p>
+
+    <div class="plans">
+      <div class="plan">
+        <h3>PLAN 3 MIESIĄCE</h3>
+        <p>Subskrypcja na 90 dni</p>
+        <div class="status">WKRÓTCE</div>
+      </div>
+
+      <div class="plan">
+        <h3>PLAN 6 MIESIĘCY</h3>
+        <p>Subskrypcja na 180 dni</p>
+        <div class="status">WKRÓTCE</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="onas">
+    <h2>O BOROVISION</h2>
+    <p class="subtitle">
+      Budujemy nowoczesną markę z myślą
+      o wygodzie i jakości użytkowników.
+    </p>
+  </section>
+
+  <section id="kontakt">
+    <h2>Kontakt</h2>
+    <p class="subtitle">
+      Masz pytania? Wkrótce uruchomimy nasz kanał kontaktowy.
+    </p>
+  </section>
+</main>
+
+<footer>
+  © 2026 BOROVISION. Projekt demonstracyjny.
+</footer>
+
+</body>
+</html>
