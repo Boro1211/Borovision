@@ -115,10 +115,141 @@ footer {
     <a href="#oferta" class="button">POZNAJ NAS</a>
   </div>
 
-  <section id="oferta">
-    <h2>Nasza oferta</h2>
-    <p class="subtitle">
-      Przygotowujemy plany subskrypcyjne.
+
+<section id="oferta">
+  <style>
+    #oferta .plans {
+      max-width: 850px;
+      margin: 40px auto 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+      gap: 25px;
+    }
+
+    #oferta .plan {
+      position: relative;
+      background: linear-gradient(145deg,#14243b,#0d1421);
+      border: 1px solid #263d5d;
+      border-radius: 18px;
+      padding: 38px 25px;
+      transition: .3s ease;
+      text-align: left;
+    }
+
+    #oferta .plan:hover {
+      transform: translateY(-8px);
+      border-color: #368bff;
+      box-shadow: 0 15px 40px #1769d333;
+    }
+
+    #oferta .plan.featured {
+      border: 1px solid #368bff;
+      box-shadow: 0 0 25px #287cff22;
+    }
+
+    #oferta .plan h3 {
+      font-size: 19px;
+      color: #fff;
+    }
+
+    #oferta .price {
+      font-size: 42px;
+      font-weight: 900;
+      margin: 22px 0 5px;
+      color: white;
+    }
+
+    #oferta .duration {
+      color: #9aacc4;
+      font-size: 14px;
+    }
+
+    #oferta .features {
+      margin: 25px 0;
+      color: #c4d0df;
+      line-height: 2;
+      font-size: 14px;
+    }
+
+    #oferta .demo-button {
+      display: block;
+      text-align: center;
+      padding: 13px;
+      border-radius: 9px;
+      background: #287cff;
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    #oferta .popular {
+      position: absolute;
+      top: -13px;
+      right: 18px;
+      background: #287cff;
+      padding: 7px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    #oferta .demo-note {
+      color: #8293aa;
+      font-size: 12px;
+      margin-top: 20px;
+      text-align: center;
+    }
+  </style>
+
+  <h2>WYBIERZ SWÓJ PLAN</h2>
+  <p class="subtitle">
+    Poznaj przygotowane warianty subskrypcji.
+  </p>
+
+  <div class="plans">
+
+    <div class="plan">
+      <h3>PLAN STANDARD</h3>
+      <div class="price">140 zł</div>
+      <div class="duration">90 dni / 3 miesiące</div>
+
+      <div class="features">
+        ✓ Plan na 90 dni<br>
+        ✓ Jednorazowy okres subskrypcji<br>
+        ✓ Przejrzyste warunki
+      </div>
+
+      <a href="#kontakt" class="demo-button">
+        ZOBACZ PLAN
+      </a>
+    </div>
+
+    <div class="plan featured">
+      <div class="popular">NAJLEPSZA CENA</div>
+
+      <h3>PLAN PREMIUM</h3>
+      <div class="price">260 zł</div>
+      <div class="duration">180 dni / 6 miesięcy</div>
+
+      <div class="features">
+        ✓ Plan na 180 dni<br>
+        ✓ Jednorazowy okres subskrypcji<br>
+        ✓ Oszczędzasz 20 zł względem dwóch planów 90-dniowych
+      </div>
+
+      <a href="#kontakt" class="demo-button">
+        ZOBACZ PLAN
+      </a>
+    </div>
+
+  </div>
+
+  <p class="demo-note">
+    Cennik demonstracyjny BOROVISION.
+    Oferta nie jest obecnie dostępna do zakupu.
+  </p>
+</section>
+
     </p>
 
     <div class="plans">
