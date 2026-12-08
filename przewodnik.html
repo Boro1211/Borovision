@@ -1,0 +1,549 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Centrum pomocy BOROVISION – instrukcje konfiguracji urządzeń i odpowiedzi na pytania.">
+<title>Przewodnik | BOROVISION</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #070a11;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  line-height: 1.7;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.container {
+  width: min(1050px, 90%);
+  margin: auto;
+}
+
+header {
+  background: #080e19;
+  border-bottom: 1px solid #203653;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.nav {
+  min-height: 75px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.logo span { color: #168cff; }
+
+.nav-links {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: #c0cede;
+}
+
+.nav-links a:hover { color: #168cff; }
+
+.hero {
+  text-align: center;
+  padding: 95px 20px 85px;
+  background:
+    radial-gradient(ellipse at 50% 20%, #123e6b 0%, transparent 65%),
+    #080e19;
+}
+
+.eyebrow {
+  color: #49a8ff;
+  font-size: 12px;
+  letter-spacing: 4px;
+  font-weight: bold;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 7vw, 65px);
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.blue { color: #168cff; }
+
+.hero p {
+  color: #b1bfd1;
+  max-width: 650px;
+  margin: auto;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 27px;
+  padding: 13px 23px;
+  background: #168cff;
+  border-radius: 7px;
+  font-weight: bold;
+  transition: .2s;
+}
+
+.button:hover {
+  background: #0871d6;
+  transform: translateY(-3px);
+}
+
+section { padding: 65px 0; }
+
+.section-title {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.section-title h2 {
+  font-size: clamp(27px, 5vw, 39px);
+}
+
+.section-title p {
+  color: #9eacc0;
+  margin-top: 8px;
+}
+
+.device-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+
+.device {
+  background: linear-gradient(145deg, #132139, #0b111c);
+  border: 1px solid #263d5c;
+  border-radius: 13px;
+  padding: 24px;
+  transition: .2s;
+}
+
+.device:hover {
+  border-color: #168cff;
+  transform: translateY(-4px);
+}
+
+.device .icon {
+  font-size: 35px;
+  margin-bottom: 10px;
+}
+
+.device h3 {
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+.device p {
+  color: #aab8ca;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.device a {
+  color: #59adff;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.guide-section {
+  background: #0a101b;
+}
+
+.guide {
+  max-width: 850px;
+  margin: 0 auto 18px;
+  padding: 25px;
+  background: #111c2c;
+  border: 1px solid #263d5c;
+  border-radius: 13px;
+}
+
+.guide h3 {
+  font-size: 21px;
+  margin-bottom: 13px;
+}
+
+.guide ol {
+  padding-left: 22px;
+  color: #c0cede;
+}
+
+.guide li { margin-bottom: 8px; }
+
+.guide p {
+  color: #aab8ca;
+  margin-top: 12px;
+}
+
+.apps {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 17px;
+}
+
+.app {
+  padding: 22px;
+  background: #111c2c;
+  border: 1px solid #263d5c;
+  border-radius: 12px;
+}
+
+.app h3 { margin-bottom: 7px; }
+
+.app p {
+  color: #aab8ca;
+  font-size: 14px;
+}
+
+.faq {
+  max-width: 850px;
+  margin: auto;
+}
+
+details {
+  background: #111c2c;
+  border: 1px solid #263d5c;
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-bottom: 12px;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+
+details p {
+  color: #aab8ca;
+  padding-top: 12px;
+}
+
+.notice {
+  max-width: 850px;
+  margin: 30px auto 0;
+  padding: 20px;
+  border: 1px solid #245889;
+  border-radius: 10px;
+  background: #10233a;
+  color: #b8d9f8;
+  font-size: 13px;
+}
+
+.contact {
+  text-align: center;
+  background: #0a101b;
+}
+
+.contact p {
+  color: #aab8ca;
+  margin-top: 12px;
+}
+
+footer {
+  padding: 25px 0;
+  text-align: center;
+  color: #7f8da2;
+  border-top: 1px solid #203653;
+  font-size: 13px;
+}
+
+@media(max-width: 750px) {
+  .nav {
+    flex-direction: column;
+    padding: 15px 0;
+  }
+
+  .nav-links {
+    justify-content: center;
+    gap: 13px;
+  }
+
+  .device-grid { grid-template-columns: 1fr; }
+  .apps { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="index.html" class="logo">BORO<span>VISION</span></a>
+
+    <nav class="nav-links">
+      <a href="index.html">Strona główna</a>
+      <a href="#urzadzenia">Urządzenia</a>
+      <a href="#instrukcje">Instrukcje</a>
+      <a href="#aplikacje">Aplikacje</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="eyebrow">BOROVISION SUPPORT CENTER</div>
+  <h1>CENTRUM <span class="blue">POMOCY</span></h1>
+  <p>
+    Wszystko, czego potrzebujesz, aby przygotować swoje urządzenie
+    do korzystania z legalnych usług telewizji internetowej.
+    Wybierz urządzenie i poznaj instrukcję.
+  </p>
+  <a href="#urzadzenia" class="button">WYBIERZ URZĄDZENIE</a>
+</section>
+
+<section id="urzadzenia">
+  <div class="container">
+    <div class="section-title">
+      <div class="eyebrow">INSTRUKCJE</div>
+      <h2>WYBIERZ SWOJE <span class="blue">URZĄDZENIE</span></h2>
+      <p>Znajdź odpowiedni poradnik konfiguracji.</p>
+    </div>
+
+    <div class="device-grid">
+
+      <a href="#samsung" class="device">
+        <div class="icon">📺</div>
+        <h3>Samsung Smart TV</h3>
+        <p>Instrukcja dla telewizorów z systemem Tizen.</p>
+        <span>OTWÓRZ PORADNIK →</span>
+      </a>
+
+      <a href="#lg" class="device">
+        <div class="icon">🖥️</div>
+        <h3>LG Smart TV</h3>
+        <p>Instrukcja dla telewizorów z systemem webOS.</p>
+        <span>OTWÓRZ PORADNIK →</span>
+      </a>
+
+      <a href="#android" class="device">
+        <div class="icon">📱</div>
+        <h3>Android TV</h3>
+        <p>Konfiguracja telewizorów i urządzeń Android TV.</p>
+        <span>OTWÓRZ PORADNIK →</span>
+      </a>
+
+      <a href="#firetv" class="device">
+        <div class="icon">📡</div>
+        <h3>Amazon Fire TV</h3>
+        <p>Podstawowa konfiguracja urządzeń Fire TV Stick.</p>
+        <span>OTWÓRZ PORADNIK →</span>
+      </a>
+
+      <a href="#telefon" class="device">
+        <div class="icon">📲</div>
+        <h3>Telefon i tablet</h3>
+        <p>Instrukcje dla Androida i urządzeń Apple.</p>
+        <span>OTWÓRZ PORADNIK →</span>
+      </a>
+
+      <a href="#komputer" class="device">
+        <div class="icon">💻</div>
+        <h3>Komputer</h3>
+        <p>Konfiguracja odtwarzaczy na Windows i macOS.</p>
+        <span>OTWÓRZ PORADNIK →</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section id="instrukcje" class="guide-section">
+  <div class="container">
+
+    <div class="section-title">
+      <div class="eyebrow">KROK PO KROKU</div>
+      <h2>INSTRUKCJE <span class="blue">KONFIGURACJI</span></h2>
+      <p>Podstawowe wskazówki dla najpopularniejszych urządzeń.</p>
+    </div>
+
+    <div class="guide" id="samsung">
+      <h3>📺 Samsung Smart TV</h3>
+      <ol>
+        <li>Włącz telewizor i połącz go z internetem.</li>
+        <li>Otwórz sklep Samsung Apps lub Smart Hub.</li>
+        <li>Wyszukaj kompatybilny odtwarzacz multimedialny.</li>
+        <li>Sprawdź opis aplikacji i zainstaluj ją z oficjalnego sklepu.</li>
+        <li>Skonfiguruj aplikację zgodnie z instrukcją jej producenta.</li>
+      </ol>
+      <p>Uwaga: dostępność aplikacji zależy od modelu i regionu telewizora.</p>
+    </div>
+
+    <div class="guide" id="lg">
+      <h3>🖥️ LG Smart TV</h3>
+      <ol>
+        <li>Połącz telewizor z internetem.</li>
+        <li>Otwórz LG Content Store lub sklep aplikacji.</li>
+        <li>Znajdź kompatybilny odtwarzacz multimedialny.</li>
+        <li>Zainstaluj aplikację z oficjalnego sklepu.</li>
+        <li>Otwórz ją i zapoznaj się z instrukcją konfiguracji.</li>
+      </ol>
+      <p>Nie wszystkie aplikacje są dostępne na każdym modelu LG.</p>
+    </div>
+
+    <div class="guide" id="android">
+      <h3>📱 Android TV / Google TV</h3>
+      <ol>
+        <li>Otwórz Google Play na swoim urządzeniu.</li>
+        <li>Wyszukaj wybrany odtwarzacz multimedialny.</li>
+        <li>Sprawdź jego wymagania i uprawnienia.</li>
+        <li>Zainstaluj aplikację.</li>
+        <li>Skorzystaj z oficjalnej instrukcji dostawcy legalnego źródła treści.</li>
+      </ol>
+    </div>
+
+    <div class="guide" id="firetv">
+      <h3>📡 Amazon Fire TV Stick</h3>
+      <ol>
+        <li>Podłącz Fire TV Stick do telewizora.</li>
+        <li>Połącz urządzenie z siecią Wi-Fi.</li>
+        <li>Otwórz Amazon Appstore.</li>
+        <li>Wyszukaj kompatybilny odtwarzacz.</li>
+        <li>Zainstaluj go i postępuj zgodnie z instrukcjami producenta.</li>
+      </ol>
+      <p>Korzystaj z oficjalnych źródeł aplikacji i unikaj nieznanych plików instalacyjnych.</p>
+    </div>
+
+    <div class="guide" id="telefon">
+      <h3>📲 Android / iPhone / iPad</h3>
+      <ol>
+        <li>Otwórz Google Play lub App Store.</li>
+        <li>Wybierz kompatybilną aplikację do odtwarzania multimediów.</li>
+        <li>Sprawdź jej wymagania systemowe.</li>
+        <li>Zainstaluj aplikację i zapoznaj się z jej ustawieniami.</li>
+        <li>Korzystaj wyłącznie z legalnych źródeł treści.</li>
+      </ol>
+    </div>
+
+    <div class="guide" id="komputer">
+      <h3>💻 Windows / macOS</h3>
+      <ol>
+        <li>Otwórz oficjalną stronę VideoLAN: videolan.org.</li>
+        <li>Pobierz VLC Media Player dla swojego systemu.</li>
+        <li>Zainstaluj i uruchom program.</li>
+        <li>Wybierz funkcję otwierania pliku lub strumienia sieciowego.</li>
+        <li>Używaj wyłącznie materiałów i adresów, do których masz prawo dostępu.</li>
+      </ol>
+    </div>
+
+  </div>
+</section>
+
+<section id="aplikacje">
+  <div class="container">
+    <div class="section-title">
+      <div class="eyebrow">ODTWARZACZE</div>
+      <h2>POLECANE <span class="blue">APLIKACJE</span></h2>
+      <p>Przykłady popularnych programów multimedialnych.</p>
+    </div>
+
+    <div class="apps">
+      <div class="app">
+        <h3>VLC Media Player</h3>
+        <p>Darmowy odtwarzacz multimedialny na komputery i wybrane urządzenia mobilne.</p>
+      </div>
+
+      <div class="app">
+        <h3>Kodi</h3>
+        <p>Otwarta platforma multimedialna do organizowania i odtwarzania własnych treści.</p>
+      </div>
+
+      <div class="app">
+        <h3>TiviMate</h3>
+        <p>Odtwarzacz przeznaczony dla Android TV. Sprawdź wymagania i zasady licencji aplikacji.</p>
+      </div>
+
+      <div class="app">
+        <h3>Inne odtwarzacze</h3>
+        <p>Przed instalacją sprawdź kompatybilność, bezpieczeństwo i warunki korzystania z aplikacji.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="guide-section">
+  <div class="container">
+    <div class="section-title">
+      <div class="eyebrow">FAQ</div>
+      <h2>NAJCZĘSTSZE <span class="blue">PYTANIA</span></h2>
+      <p>Odpowiedzi na podstawowe pytania techniczne.</p>
+    </div>
+
+    <div class="faq">
+
+      <details>
+        <summary>Jak sprawdzić, czy telewizor jest Smart TV?</summary>
+        <p>Sprawdź ustawienia telewizora lub jego instrukcję. Jeśli posiada dostęp do internetu i sklep z aplikacjami, prawdopodobnie jest to Smart TV.</p>
+      </details>
+
+      <details>
+        <summary>Co zrobić, jeśli aplikacja nie działa?</summary>
+        <p>Sprawdź połączenie internetowe, uruchom ponownie urządzenie i sprawdź, czy aplikacja ma najnowszą wersję.</p>
+      </details>
+
+      <details>
+        <summary>Czy każda aplikacja działa na każdym telewizorze?</summary>
+        <p>Nie. Kompatybilność zależy od systemu operacyjnego, modelu urządzenia i wersji oprogramowania.</p>
+      </details>
+
+      <details>
+        <summary>Czy muszę mieć szybki internet?</summary>
+        <p>Stabilne połączenie jest ważne przy odtwarzaniu materiałów przez internet. Wymagana prędkość zależy od jakości materiału i zaleceń dostawcy.</p>
+      </details>
+
+      <details>
+        <summary>Gdzie znajdę pomoc techniczną?</summary>
+        <p>Informacje kontaktowe zostaną udostępnione na stronie BOROVISION po uruchomieniu obsługi klienta.</p>
+      </details>
+
+    </div>
+
+    <div class="notice">
+      <strong>Informacja:</strong> BOROVISION przygotowuje centrum pomocy.
+      Przedstawione instrukcje dotyczą ogólnej konfiguracji urządzeń
+      i legalnych aplikacji. Dostęp do konkretnych treści wymaga
+      odpowiednich praw i uprawnień.
+    </div>
+
+  </div>
+</section>
+
+<section class="contact">
+  <div class="container">
+    <div class="eyebrow">BOROVISION SUPPORT</div>
+    <h2>POTRZEBUJESZ <span class="blue">POMOCY?</span></h2>
+    <p>Informacje o kontakcie z obsługą techniczną pojawią się wkrótce.</p>
+    <a href="index.html" class="button">WRÓĆ NA STRONĘ GŁÓWNĄ</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  © 2026 BOROVISION. Wszelkie prawa zastrzeżone.
+</footer>
+
+</body>
+</html>
